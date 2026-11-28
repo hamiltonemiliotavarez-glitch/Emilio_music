@@ -1,1 +1,88 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="Emilio Music - Tu música en un solo lugar">
+  <title>Emilio Music</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #05080f;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      text-align: center;
+      color: #168bff;
+      padding: 25px 0;
+      text-shadow: 0 0 15px #168bff;
+    }
+    h1 { font-size: 30px; }
+    .card {
+      background: #101827;
+      border: 1px solid #168bff;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+    button {
+      background: #087cff;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: bold;
+      margin: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #168bff;
+      background: #05080f;
+      color: white;
+    }
+    .blue { color: #168bff; }
+    audio { width: 100%; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💙 EMILIO MUSIC</h1>
+    <p>Tu música, tu mundo.</p>
+  </header>
+
+  <section class="card">
+    <h2>🔍 Buscar música</h2>
+    <input id="search" placeholder="Buscar canciones...">
+    <p>Próximamente: catálogo de música autorizada.</p>
+  </section>
+
+  <section class="card">
+    <h2>❤️ Mis favoritos</h2>
+    <div id="favorites">Todavía no tienes favoritos.</div>
+  </section>
+
+  <section class="card">
+    <h2>⬇️ Mi música descargada</h2>
+    <div id="downloads">Todavía no tienes canciones descargadas.</div>
+    <audio id="player" controls></audio>
+  </section>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.log(error));
+      });
+    }
+  </script>
+</body>
+</html>
+
